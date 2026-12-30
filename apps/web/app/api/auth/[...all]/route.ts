@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { PUBLIC_SIGNUP_ENABLED } from "@/lib/brand";
 import { toNextJsHandler } from "better-auth/next-js";
 
-const { GET, POST } = toNextJsHandler(auth);
+const { GET: authGET, POST: authPOST } = toNextJsHandler(auth);
 
 // Alta pública apagada por instancia (PUBLIC_SIGNUP_ENABLED=false).
 function guardSignup(req: Request): Response | null {
@@ -14,7 +14,7 @@ function guardSignup(req: Request): Response | null {
   );
 }
 
-const handlers = { GET, POST };
+const handlers = { GET: authGET, POST: authPOST };
 export async function GET(req: Request) {
   return guardSignup(req) ?? handlers.GET(req);
 }
