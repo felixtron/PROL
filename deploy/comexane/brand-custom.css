@@ -1,0 +1,19 @@
+/* Comexane — paleta tomada de cursocomexane.com (30 dic 2026)
+   rojo del Colegio #C00000 / #E10000, rojo ladrillo del cartel #B74044,
+   lavanda y rosa de la portada #DEDEF6 / #BA7EBA / #9F4477 / #812534 */
+body { background-color: #f6f2f8; }
+.bg-surface-secondary { background-color: #f6f2f8; }
+/* Fondo lavanda-rosa de la portada en las pantallas de acceso */
+body:has(form input[type="password"]) .bg-surface-secondary {
+  background-color: transparent;
+}
+body:has(form input[type="password"]) {
+  background-color: #efe6f3;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(129, 37, 52, 0.22), transparent 55%),
+    radial-gradient(ellipse at 90% 5%, rgba(159, 68, 119, 0.38), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(186, 126, 186, 0.35), transparent 60%),
+    linear-gradient(160deg, #f3e3ef 0%, #e9e3f6 50%, #f6f2f8 100%);
+  background-attachment: fixed;
+}
+img[alt="Comexane"] { height: 8.5rem; }
