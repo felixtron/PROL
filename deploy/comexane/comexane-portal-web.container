@@ -1,0 +1,28 @@
+[Unit]
+Description=comexane-portal-web (PROL dedicado a Comexane, integral.cursocomexane.com)
+Wants=network-online.target
+After=network-online.target comexane-portal-db.service
+Requires=comexane-portal-db.service
+
+[Container]
+ContainerName=comexane-portal-web
+# Imagen construida en el host desde la rama cliente/comexane de felixtron/PROL.
+Image=localhost/prol-web:comexane
+Pull=never
+Network=comexane-portal-internal.network:alias=web
+Network=traefik.network
+Volume=/opt/comexane-portal/uploads:/app/apps/web/public/uploads
+Volume=/opt/comexane-portal/private:/app/private-uploads
+EnvironmentFile=/opt/comexane-portal/env/comexane-portal-web.env
+HealthCmd=wget -q -O /dev/null http://127.0.0.1:3000/api/health
+HealthInterval=30s
+HealthTimeout=5s
+HealthStartPeriod=30s
+HealthRetries=5
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target default.target

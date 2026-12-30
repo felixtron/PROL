@@ -40,6 +40,22 @@ export function middleware(req: NextRequest) {
     );
   }
 
+  // Alta pública apagada por instancia (ver lib/brand.ts).
+  if (
+    (process.env.PUBLIC_SIGNUP_ENABLED || "true").trim().toLowerCase() === "false" &&
+    (pathname === "/sign-up" ||
+      pathname.startsWith("/sign-up/") ||
+      pathname.startsWith("/api/auth/sign-up"))
+  ) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json(
+        { error: "El registro público está deshabilitado." },
+        { status: 403 },
+      );
+    }
+    return NextResponse.redirect(new URL("/sign-in", url.origin));
+  }
+
   // --- Auth protection ---
   // Better Auth uses different cookie names depending on the environment:
   //   HTTP (dev):   better-auth.session_token

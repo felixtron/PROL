@@ -77,3 +77,12 @@ export const POWERED_BY: { name: string; url: string } | null =
         url: process.env.POWERED_BY_URL || "https://prol.prosuite.pro",
       }
     : null;
+
+/**
+ * Alta pública (/sign-up). En una instancia dedicada donde el admin da de
+ * alta a los inscritos (pago por transferencia), se apaga con
+ * PUBLIC_SIGNUP_ENABLED=false: la página redirige a /sign-in y la API
+ * rechaza el alta. Sin la variable, el comportamiento es el de siempre.
+ */
+export const PUBLIC_SIGNUP_ENABLED =
+  (process.env.PUBLIC_SIGNUP_ENABLED || "true").trim().toLowerCase() !== "false";

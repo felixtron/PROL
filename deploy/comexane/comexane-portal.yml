@@ -1,0 +1,21 @@
+# Portal del Curso Integral de Conocimientos en Anestesiología (Comexane)
+# https://integral.cursocomexane.com  — propodvps3
+# Unidades: /etc/containers/systemd/comexane-portal-{db,web}.container
+# Datos y entorno: /opt/comexane-portal (env en /opt/comexane-portal/env, solo root)
+# TLS: certResolver letsencrypt (HTTP-01). Mientras el DNS de
+# integral.cursocomexane.com no apunte a 179.236.227.116 la emisión falla y
+# Traefik reintenta; en cuanto resuelva, el certificado se emite solo.
+http:
+  services:
+    comexane-portal:
+      loadBalancer:
+        servers:
+          - url: "http://comexane-portal-web:3000"
+
+  routers:
+    comexane-portal:
+      rule: "Host(`integral.cursocomexane.com`)"
+      entryPoints: [websecure]
+      service: comexane-portal
+      tls:
+        certResolver: letsencrypt

@@ -19,11 +19,13 @@ export function SignInForm({
   turnstileSiteKey,
   poweredBy,
   brandName,
+  signupEnabled = true,
 }: {
   tenant: TenantBranding | null;
   turnstileSiteKey: string | null;
   poweredBy: { name: string; url: string } | null;
   brandName: string;
+  signupEnabled?: boolean;
 }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -260,6 +262,7 @@ export function SignInForm({
             </button>
           </form>
 
+          {signupEnabled ? (
           <p className="mt-6 text-center text-sm text-text-secondary">
             ¿No tienes cuenta?{" "}
             <Link
@@ -272,6 +275,7 @@ export function SignInForm({
               Crear cuenta
             </Link>
           </p>
+          ) : null}
         </div>
 
         {tenant && poweredBy ? (

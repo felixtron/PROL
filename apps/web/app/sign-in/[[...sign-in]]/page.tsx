@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentTenant } from "@/lib/tenant";
 import { getCurrentUser } from "@/lib/auth";
 import { SignInForm } from "./sign-in-form";
-import { BRAND_NAME, POWERED_BY } from "@/lib/brand";
+import { BRAND_NAME, POWERED_BY, PUBLIC_SIGNUP_ENABLED } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +54,7 @@ export default async function SignInPage() {
       turnstileSiteKey={process.env.TURNSTILE_SITE_KEY || null}
       poweredBy={POWERED_BY}
       brandName={BRAND_NAME}
+      signupEnabled={PUBLIC_SIGNUP_ENABLED}
     />
   );
 }

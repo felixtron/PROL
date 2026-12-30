@@ -1,0 +1,8 @@
+[Unit]
+Description=red comexane-portal-internal
+
+[Network]
+NetworkName=comexane-portal-internal
+
+[Install]
+WantedBy=multi-user.target default.target

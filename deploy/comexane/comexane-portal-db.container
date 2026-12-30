@@ -1,0 +1,24 @@
+[Unit]
+Description=comexane-portal-db (PostgreSQL del portal Comexane, integral.cursocomexane.com)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=comexane-portal-db
+Image=docker.io/library/postgres:16-alpine
+Pull=never
+Network=comexane-portal-internal.network:alias=db
+Volume=/opt/comexane-portal/pgdata:/var/lib/postgresql/data
+EnvironmentFile=/opt/comexane-portal/env/comexane-portal-db.env
+# Usuario y base escritos aquí: deben coincidir con el env.
+HealthCmd="pg_isready -U comexane -d comexane"
+HealthInterval=10s
+HealthTimeout=5s
+HealthRetries=5
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target default.target

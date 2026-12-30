@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentTenant } from "@/lib/tenant";
 import { getCurrentUser } from "@/lib/auth";
 import { SignUpForm } from "./sign-up-form";
-import { BRAND_NAME, POWERED_BY } from "@/lib/brand";
+import { BRAND_NAME, POWERED_BY, PUBLIC_SIGNUP_ENABLED } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +30,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SignUpPage() {
   // Ver el comentario de sign-in: el rebote se decide contra la sesión real,
   // no contra la mera presencia de la cookie.
+  // Alta pública apagada en esta instancia: el admin da de alta.
+  if (!PUBLIC_SIGNUP_ENABLED) {
+    redirect("/sign-in");
+  }
+
   const user = await getCurrentUser();
   if (user) {
     redirect("/dashboard");

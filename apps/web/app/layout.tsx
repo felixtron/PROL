@@ -3,6 +3,8 @@ import { connection } from "next/server";
 import localFont from "next/font/local";
 import "./globals.css";
 import { BRAND_NAME, BRAND_TAGLINE, BRAND_DESCRIPTION } from "@/lib/brand";
+import { getCurrentTenant } from "@/lib/tenant";
+import { TenantThemeStyle } from "@/components/tenant-theme";
 
 // Fonts servidas localmente desde /public/fonts. Variable fonts (un solo
 // archivo .woff2 latin cubre todo el rango de pesos), descargadas desde
@@ -35,20 +37,46 @@ const inter = localFont({
 // una marca equivocada.
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
+  // Instancia dedicada: la pestaña lleva el icono del tenant (su favicon).
+  const tenant = await getCurrentTenant().catch(() => null);
   return {
     title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
     description: BRAND_DESCRIPTION,
+    ...(tenant?.favicon ? { icons: { icon: tenant.favicon } } : {}),
   };
 }
 
-export default function RootLayout({
+// `Tenant.customCss` se guardaba desde el panel de marca pero nunca se
+// inyectaba. Se aplica aquí, en la raíz, para que alcance también a las
+// pantallas de acceso. Se descarta cualquier cosa que pueda cerrar la
+// etiqueta <style> o traer marcado.
+function safeCustomCss(css: string | null | undefined): string | null {
+  if (!css) return null;
+  if (/<|@import|expression\s*\(|javascript:/i.test(css)) return null;
+  return css;
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Marca del tenant en TODAS las pantallas (acceso, recuperación, etc.),
+  // no sólo en los paneles que ya montaban TenantThemeStyle.
+  const tenant = await getCurrentTenant().catch(() => null);
+  const customCss = safeCustomCss(tenant?.customCss);
   return (
     <html lang="es">
       <body className={`${plusJakartaSans.variable} ${inter.variable}`}>
+        {tenant ? (
+          <TenantThemeStyle
+            primaryColor={tenant.primaryColor}
+            accentColor={tenant.accentColor}
+          />
+        ) : null}
+        {customCss ? (
+          <style dangerouslySetInnerHTML={{ __html: customCss }} />
+        ) : null}
         {children}
       </body>
     </html>
